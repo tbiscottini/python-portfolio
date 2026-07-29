@@ -1,0 +1,11 @@
+{
+  "_comment": "Copia in session.json e incolla i valori catturati dal browser (DevTools > Network > richiesta a web-unified-search > copia come cURL). Questo file scade in ~30-60 minuti (cookie di sessione Skyscanner) e va rigenerato manualmente finché non si implementa un BrowserRefreshSessionProvider.",
+  "captured_at_utc": "2026-07-21T00:00:00Z",
+  "cookie": "INCOLLA_QUI_L_INTERO_HEADER_COOKIE_DAL_CURL",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36",
+  "x_skyscanner_traveller_context": "00000000-0000-0000-0000-000000000000;1",
+  "x_skyscanner_trustedfunnelid": "00000000-0000-0000-0000-000000000000",
+  "x_skyscanner_utid": "00000000-0000-0000-0000-000000000000",
+  "x_skyscanner_viewid": "00000000-0000-0000-0000-000000000000",
+  "referer": "https://www.skyscanner.it/trasporti/voli-da/xxx/?adultsv2=1&cabinclass=economy&childrenv2=&ref=home&rtn=1&preferdirects=false&outboundaltsenabled=false&inboundaltsenabled=false"
+}

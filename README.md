@@ -37,3 +37,12 @@ Uno strumento di automazione che legge un file PDF, invia il testo all'**API di 
 Uno scraper avanzato che utilizza **Playwright** per estrarre dati da siti web dinamici che caricano contenuti tramite scroll infinito, ottimizzato per la velocità bloccando il caricamento di risorse non necessarie.
 
 **Tecnologie:** Python, Playwright, asyncio.
+
+---
+
+### 5. Skyscanner Flight Deal Tracker
+*Progetto completo all'interno della cartella: [`skyscanner-price-tracker`](./skyscanner-price-tracker)*
+
+Uno scraper che monitora periodicamente i prezzi dei voli su Skyscanner, storicizza le osservazioni in SQLite e invia alert Telegram quando un prezzo scende sotto una soglia statistica calcolata su una finestra mobile.
+
+**Tecnologie:** Python, SQLAlchemy/SQLite, requests, Telegram Bot API.

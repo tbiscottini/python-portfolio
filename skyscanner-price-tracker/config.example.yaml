@@ -1,0 +1,48 @@
+# Copia questo file in config.yaml e personalizza.
+# I SEGRETI (token telegram, cookie sessione) NON vanno qui: vanno in .env / session.json
+
+origin:
+  entity_id: "27544008"   # Roma Fiumicino (FCO), esempio - sostituisci con l'aeroporto di partenza desiderato
+  name: "Roma"
+
+market: "IT"
+locale: "it-IT"
+currency: "EUR"
+
+# Mesi da monitorare, formato YYYY-MM
+months_to_watch:
+  - "2026-08"
+  - "2026-09"
+
+# "manual": scansiona solo i paesi in country_watchlist qui sotto.
+# "all": scansiona TUTTI i paesi del mondo (scoperti automaticamente dalla
+#   ricerca "everywhere"), a rotazione via coda LRU nel DB. Vedi config.yaml
+#   commentato per i dettagli/rischi.
+country_watchlist_mode: "manual"
+country_scan_batch_size: 30
+
+# Paesi (entityId) su cui fare anche la ricerca "country" (città più economiche).
+# Usata solo se country_watchlist_mode: "manual".
+# Tenerla corta: ogni entry raddoppia le richieste verso Skyscanner -> più rischio detection.
+country_watchlist:
+  - entity_id: "29475393"
+    name: "Italia"
+
+# Soglie per considerare un prezzo "offerta"
+deal_detection:
+  min_samples: 5             # nessun alert finché non ci sono almeno N osservazioni per route+direct
+  rolling_window_days: 30    # finestra mobile per calcolare la baseline (no all-time min)
+  percentile_threshold: 20   # alert se prezzo < 20° percentile della finestra
+  absolute_max_price_eur: 80 # oppure comunque se sotto questo importo assoluto
+  alert_cooldown_hours: 24   # non ri-notificare lo stesso route/month/price-bucket prima di N ore
+
+# Rete / anti-detection
+network:
+  request_timeout_seconds: 20
+  max_retries: 3
+  base_backoff_seconds: 5
+  jitter_seconds: 3
+  max_requests_per_run: 30
+
+db:
+  path: "skyscanner.db"

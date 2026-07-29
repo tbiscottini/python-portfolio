@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+
+# Secrets & volatile runtime data - NEVER commit these
+.env
+session.json
+config.yaml
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3
+*.lock
+*.log
